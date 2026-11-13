@@ -52,6 +52,21 @@ class MapMaker {
 
                     for (y in 32..96) world.getBlockAt(x, y, z).setType(Material.BEDROCK, false)
 
+                    if (portals) {
+                        fun generatePortal(y: Int) {
+                            for (dx in -2..2) {
+                                for (dz in -2..2) {
+                                    world.getBlockAt(x + dx, y, z + dz).setType(Material.SCULK, false)
+                                }
+                            }
+
+                            world.spawn(Location(world, x + .5, y + 1.0, z + .5), Marker::class.java) { m -> m.addScoreboardTag("Portal") }
+                        }
+
+                        generatePortal(32)
+                        generatePortal(116)
+                    }
+
                     top.add(Location(world, x + .5, 97.0, z + .5))
                 }
 
