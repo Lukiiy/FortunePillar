@@ -132,11 +132,11 @@ class Game : Minigame() {
             p.teleportAsync(tower).thenAccept {
                 p.scheduler.run(FortunePillars.getInstance(), { p.softReset(GameMode.ADVENTURE) }, null)
                 p.lookAt(spawn, LookAnchor.EYES)
+                p.setRespawnLocation(spawn, true)
             }
 
             boards[p.uniqueId] = Board(p)
             p.sendMessage(Component.newline().append(" » ".asMini().color(FDefaults.DARK_GRAY)).append("ℹ".asMini().color(FDefaults.YELLOW)).append(" Push your opponents using your random items, but don't fall down!".asMini().color(FDefaults.WHITE)).appendNewline())
-            p.setRespawnLocation(spawn, true)
         }
 
         freeze = true
