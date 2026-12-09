@@ -6,6 +6,7 @@ import me.lukiiy.flow.*
 import me.lukiiy.flow.FUtils.asMini
 import me.lukiiy.flow.FUtils.softReset
 import me.lukiiy.flow.component.BasePlayer
+import me.lukiiy.flow.setting.GameSetup
 import me.lukiiy.fortunePillars.arena.MapBounds
 import me.lukiiy.fortunePillars.arena.MapMaker
 import net.kyori.adventure.text.Component
@@ -14,22 +15,14 @@ import net.kyori.adventure.text.format.TextDecoration
 import net.kyori.adventure.title.Title
 import org.bukkit.*
 import org.bukkit.block.BlockFace
-import org.bukkit.block.data.Ageable
-import org.bukkit.block.data.Bisected
-import org.bukkit.block.data.BlockData
-import org.bukkit.block.data.Directional
-import org.bukkit.block.data.Levelled
-import org.bukkit.block.data.Openable
-import org.bukkit.block.data.Powerable
-import org.bukkit.block.data.Rotatable
-import org.bukkit.block.data.Snowable
-import org.bukkit.block.data.Waterlogged
+import org.bukkit.block.data.*
 import org.bukkit.entity.Player
 import org.bukkit.event.Listener
 import java.io.IOException
 import java.nio.file.Files
 import java.time.Duration
 import java.util.*
+import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ThreadLocalRandom
 
 class Game : Minigame() {
@@ -113,8 +106,12 @@ class Game : Minigame() {
         return listOf(Listen(this))
     }
 
-    override fun prepare() {
-        world = FortunePillars.getInstance().mapMaker.create() ?: throw MinigameException("An error occurred when creating the world")
+    override fun setup(): GameSetup {
+        return GameSetup({
+            world = FortunePillars.getInstance().mapMaker.create() ?: throw MinigameException("An error occurred when creating the world")
+
+            CompletableFuture.completedFuture(null)
+        })
     }
 
     override fun onStart() {
